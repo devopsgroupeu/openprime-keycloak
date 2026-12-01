@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.11.1](https://github.com/devopsgroupeu/openprime-keycloak/compare/v0.11.0...v0.11.1) (2026-12-01)
+
+### 🏗️ Build System
+
+* **image:** supply chain gates, UID/GID 1000 and a pinned base image (OP-191) ([#38](https://github.com/devopsgroupeu/openprime-keycloak/issues/38)) ([50d65f4](https://github.com/devopsgroupeu/openprime-keycloak/commit/50d65f408db22ec8fdc85c64fa013e09696f9392))
+
 ## [0.11.0](https://github.com/devopsgroupeu/openprime-keycloak/compare/v0.10.3...v0.11.0) (2026-11-12)
 
 ### 🚀 Features
