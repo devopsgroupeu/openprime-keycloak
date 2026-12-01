@@ -1,0 +1,32 @@
+# Trivy ignore file, read automatically by `trivy fs` and `trivy image`
+# (CI: .github/workflows/reusable-image-scan.yml).
+#
+# Prefer fixing: bump the Keycloak tag/digest in the Dockerfile. Ignore only
+# what the newest Keycloak patch release still ships.
+#
+# Every entry needs, directly above it, a comment with:
+#   - why it is acceptable (e.g. code path not reachable, fix not usable yet)
+#   - the ticket that tracks removing the entry
+# and an expiry date on the entry itself, so it is looked at again.
+#
+# No wildcards, no package-wide ignores, no entries without a CVE/GHSA id.
+
+# Guava 33.6.0-jre in /opt/keycloak/lib/lib/main, shipped by upstream Keycloak
+# 26.8.2 (the newest 26.x tag on 2026-11-23; no 26.8.3 or 26.9 yet). The flaw is
+# in Java deserialization of CompactHashMap/CompactHashSet/MapMakerInternalMap.
+# Keycloak triages it as not vulnerable (keycloak/keycloak#54855, label
+# status/not-vulnerable, backport/26.8 pending). Remove when Dependabot moves the
+# FROM line to a Keycloak release with Guava >= 33.7.2. OP-XXX
+CVE-2026-102554 exp:2027-02-28
+
+# sqlite-libs 3.34.1-11.el9_8 in the UBI 9 base of upstream Keycloak 26.8.2
+# (26.8.2-3 of 2026-11-19, still the newest tag on 2026-12-01). The image has no
+# rpm, dnf or microdnf, so it cannot be upgraded here. Nothing in the running
+# server loads it: the Java process maps 23 shared libraries and libsqlite3 is
+# not among them (checked 2026-12-01). The only sqlite files are rpm's and dnf's
+# package databases, whose tools are not in the image. Remove when Dependabot
+# moves the FROM line to a Keycloak build with sqlite-libs >= 3.34.1-12.el9_9.
+# OP-191
+CVE-2026-119373 exp:2026-12-31
+CVE-2026-119379 exp:2026-12-31
+CVE-2026-119586 exp:2026-12-31
