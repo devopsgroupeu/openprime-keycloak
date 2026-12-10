@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.11.2](https://github.com/devopsgroupeu/openprime-keycloak/compare/v0.11.1...v0.11.2) (2026-12-10)
+
+### 🏗️ Build System
+
+* **deps:** bump keycloak/keycloak from `7e66a96` to `b12c63c` ([#40](https://github.com/devopsgroupeu/openprime-keycloak/issues/40)) ([9ccc249](https://github.com/devopsgroupeu/openprime-keycloak/commit/9ccc24923389821a9ddafed160e86f29c87ccd54))
+
 ## [0.11.1](https://github.com/devopsgroupeu/openprime-keycloak/compare/v0.11.0...v0.11.1) (2026-12-01)
 
 ### 🏗️ Build System
