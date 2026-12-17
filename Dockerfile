@@ -1,6 +1,6 @@
 # Pinned by digest (H96). Dependabot's docker ecosystem bumps tag and digest
 # together. The digest is the multi-arch index, so amd64 and arm64 both resolve.
-FROM quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
+FROM quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
 
 # OpenPrime login theme. Root-owned and read-only for the runtime user, so a
 # compromised Keycloak process cannot rewrite the login pages it serves.
